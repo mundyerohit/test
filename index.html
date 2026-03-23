@@ -1,0 +1,276 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#1A0A14;--panel:#6D2E46;--rose:#A26769;--cream:#ECE2D0;--gold:#D4A96A;
+    --card:#2A0F1C;--muted:#C4AFA8;--white:#fff;
+  }
+  body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+  nav{position:sticky;top:0;z-index:100;background:rgba(26,10,20,0.92);backdrop-filter:blur(12px);border-bottom:0.5px solid rgba(162,103,105,0.3);display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem}
+  .logo{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--cream);letter-spacing:0.04em}
+  .nav-links{display:flex;gap:2rem}
+  .nav-links a{font-size:0.8rem;color:var(--muted);text-decoration:none;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-cta{font-size:0.78rem;padding:0.4rem 1.1rem;border:0.5px solid var(--gold);color:var(--gold);background:transparent;border-radius:2rem;cursor:pointer;text-decoration:none;transition:all 0.2s;letter-spacing:0.08em}
+  .nav-cta:hover{background:var(--gold);color:var(--bg)}
+
+  /* HERO */
+  .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:6rem 2.5rem 4rem;gap:4rem;position:relative;overflow:hidden}
+  .hero-orb{position:absolute;border-radius:50%;pointer-events:none}
+  .orb1{width:500px;height:500px;right:-100px;top:-80px;background:rgba(109,46,70,0.35)}
+  .orb2{width:200px;height:200px;right:80px;top:280px;background:rgba(212,169,106,0.18)}
+  .orb3{width:300px;height:300px;left:-80px;bottom:-60px;background:rgba(109,46,70,0.2)}
+  .hero-eyebrow{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+  .hero-name{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5rem);line-height:1.05;color:var(--white);margin-bottom:0.8rem}
+  .hero-name em{font-style:italic;color:var(--rose)}
+  .hero-title{font-size:1rem;color:var(--muted);font-weight:300;margin-bottom:2rem;line-height:1.7}
+  .hero-bar{width:3rem;height:2px;background:var(--gold);margin-bottom:2rem}
+  .hero-bio{font-size:0.95rem;color:var(--cream);line-height:1.8;max-width:480px;margin-bottom:2.5rem;font-weight:300}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-primary{padding:0.7rem 1.8rem;background:var(--panel);color:var(--cream);border:none;border-radius:2rem;font-size:0.85rem;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.06em;transition:all 0.2s}
+  .btn-primary:hover{background:var(--rose)}
+  .btn-outline{padding:0.7rem 1.8rem;background:transparent;color:var(--gold);border:0.5px solid var(--gold);border-radius:2rem;font-size:0.85rem;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.06em;transition:all 0.2s}
+  .btn-outline:hover{background:var(--gold);color:var(--bg)}
+  .stats-row{display:flex;gap:2.5rem;margin-top:2.5rem}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--gold)}
+  .stat-label{font-size:0.72rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px}
+
+  /* hero right - photo placeholder */
+  .hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+  .photo-ring{width:340px;height:340px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;position:relative}
+  .photo-fill{width:308px;height:308px;border-radius:50%;background:var(--panel);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase}
+  .floating-chip{position:absolute;background:var(--card);border:0.5px solid rgba(162,103,105,0.5);border-radius:0.75rem;padding:0.6rem 1rem;font-size:0.75rem}
+  .chip1{top:20px;right:-20px;color:var(--gold)}
+  .chip2{bottom:40px;left:-30px;color:var(--cream)}
+  .chip-label{color:var(--muted);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2px}
+
+  /* SECTION base */
+  section{padding:5rem 2.5rem}
+  .section-label{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem}
+  .section-heading{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--white);margin-bottom:2.5rem;line-height:1.2}
+  .section-heading em{font-style:italic;color:var(--rose)}
+
+  /* ABOUT */
+  .about{background:var(--cream);color:var(--bg)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .about .section-label{color:var(--panel)}
+  .about .section-heading{color:var(--bg)}
+  .about-body{font-size:0.95rem;line-height:1.85;font-weight:300;color:#3a1f2b;margin-bottom:2rem}
+  .pillars{display:flex;flex-direction:column;gap:1rem}
+  .pillar{display:flex;gap:1rem;align-items:flex-start}
+  .pillar-dot{width:10px;height:10px;min-width:10px;border-radius:2px;background:var(--panel);margin-top:5px}
+  .pillar-title{font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--panel);font-weight:500;margin-bottom:3px}
+  .pillar-desc{font-size:0.88rem;color:#3a1f2b;font-weight:300}
+  .about-quote{background:var(--panel);border-radius:1.5rem;padding:2.5rem;color:var(--cream);position:relative;overflow:hidden}
+  .quote-mark{font-family:'Playfair Display',serif;font-size:6rem;color:rgba(212,169,106,0.2);position:absolute;top:-10px;left:20px;line-height:1}
+  .quote-text{font-family:'Playfair Display',serif;font-size:1.25rem;font-style:italic;line-height:1.7;position:relative;z-index:1}
+  .quote-attr{margin-top:1.5rem;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);position:relative;z-index:1}
+
+  /* WORK */
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .project-card{background:var(--card);border:0.5px solid rgba(162,103,105,0.25);border-radius:1.25rem;overflow:hidden;transition:transform 0.25s,border-color 0.25s;cursor:pointer}
+  .project-card:hover{transform:translateY(-4px);border-color:rgba(212,169,106,0.5)}
+  .card-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;position:relative;overflow:hidden}
+  .card-img-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .card-body{padding:1.25rem}
+  .card-cat{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem}
+  .card-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--white);margin-bottom:0.6rem}
+  .card-desc{font-size:0.82rem;color:var(--muted);line-height:1.6;font-weight:300}
+  .card-year{font-size:0.7rem;color:var(--rose);margin-top:0.8rem;letter-spacing:0.08em}
+
+  /* SKILLS */
+  .skills{background:var(--cream);color:var(--bg)}
+  .skills .section-label{color:var(--panel)}
+  .skills .section-heading{color:var(--bg)}
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  .skill-bars{display:flex;flex-direction:column;gap:1.5rem}
+  .skill-row{}
+  .skill-header{display:flex;justify-content:space-between;margin-bottom:0.4rem}
+  .skill-name{font-size:0.88rem;font-weight:500;color:var(--bg)}
+  .skill-pct{font-size:0.82rem;color:var(--panel);font-weight:500}
+  .bar-track{height:6px;background:rgba(109,46,70,0.2);border-radius:3px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:3px;background:var(--panel);transition:width 1s ease}
+  .tools-panel{background:var(--panel);border-radius:1.5rem;padding:2rem}
+  .tools-heading{font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem}
+  .tool-tag{display:inline-block;background:rgba(26,10,20,0.35);border:0.5px solid rgba(212,169,106,0.35);color:var(--cream);border-radius:2rem;padding:0.4rem 1rem;font-size:0.78rem;margin:0.3rem 0.25rem}
+
+  /* CONTACT */
+  .contact-inner{max-width:720px;margin:0 auto;text-align:center}
+  .contact-inner .section-label{text-align:center;display:block}
+  .contact-inner .section-heading{text-align:center}
+  .contact-sub{font-size:0.95rem;color:var(--muted);line-height:1.8;margin-bottom:3rem;font-weight:300}
+  .contact-pills{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+  .contact-pill{padding:0.75rem 1.8rem;border:0.5px solid rgba(212,169,106,0.5);border-radius:2rem;color:var(--cream);font-size:0.85rem;text-decoration:none;transition:all 0.2s}
+  .contact-pill:hover{background:var(--panel);border-color:var(--panel)}
+
+  /* FOOTER */
+  footer{padding:2rem 2.5rem;border-top:0.5px solid rgba(162,103,105,0.25);display:flex;align-items:center;justify-content:space-between}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:1rem;color:var(--muted)}
+  .footer-copy{font-size:0.75rem;color:rgba(196,175,168,0.5)}
+</style>
+
+<nav>
+  <div class="logo">Alex Rivera</div>
+  <div class="nav-links">
+    <a href="#">Work</a>
+    <a href="#">About</a>
+    <a href="#">Skills</a>
+    <a href="#">Contact</a>
+  </div>
+  <a class="nav-cta" href="#">Hire me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  <div style="position:relative;z-index:1">
+    <p class="hero-eyebrow">Creative Director · Visual Storyteller</p>
+    <h1 class="hero-name">Crafting bold<br>brands that <em>move</em><br>people.</h1>
+    <div class="hero-bar"></div>
+    <p class="hero-bio">10 years building visual identities for global brands — from concept to canvas, I design experiences that leave a mark.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="sendPrompt('Show me Alex Rivera\\'s featured projects')">View my work ↗</button>
+      <button class="btn-outline" onclick="sendPrompt('I want to hire a creative director — what\\'s the process?')">Let's talk</button>
+    </div>
+    <div class="stats-row">
+      <div><div class="stat-num">48+</div><div class="stat-label">Brands</div></div>
+      <div><div class="stat-num">12</div><div class="stat-label">Awards</div></div>
+      <div><div class="stat-num">3</div><div class="stat-label">Continents</div></div>
+    </div>
+  </div>
+  <div class="hero-visual" style="position:relative;z-index:1">
+    <div class="photo-ring">
+      <div class="photo-fill">Your photo</div>
+    </div>
+    <div class="floating-chip chip1">
+      <div class="chip-label">Currently open</div>
+      <div>Q3 2025 projects</div>
+    </div>
+    <div class="floating-chip chip2">
+      <div class="chip-label">Based in</div>
+      <div>New York, USA</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-grid">
+    <div>
+      <p class="section-label">About me</p>
+      <h2 class="section-heading">Philosophy &<br><em>Approach</em></h2>
+      <p class="about-body">I believe every brand has a story waiting to be told with clarity and courage. My process starts with listening — understanding your audience, your values, and the gap between where you are and where you want to be.</p>
+      <div class="pillars">
+        <div class="pillar"><div class="pillar-dot"></div><div><div class="pillar-title">Empathy</div><div class="pillar-desc">Start by understanding people, not pixels.</div></div></div>
+        <div class="pillar"><div class="pillar-dot"></div><div><div class="pillar-title">Clarity</div><div class="pillar-desc">Strip away the noise. Keep what matters.</div></div></div>
+        <div class="pillar"><div class="pillar-dot"></div><div><div class="pillar-title">Impact</div><div class="pillar-desc">Design that drives real-world results.</div></div></div>
+      </div>
+    </div>
+    <div class="about-quote">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">Design is the silent ambassador of your brand.</p>
+      <p class="quote-attr">— Paul Rand</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section>
+  <p class="section-label">Selected work</p>
+  <h2 class="section-heading">Featured <em>Projects</em></h2>
+  <div class="work-grid">
+    <div class="project-card">
+      <div class="card-img" style="background:linear-gradient(135deg,#3D1A28,#6D2E46)">
+        <div class="card-img-inner" style="font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:#C4AFA8">Brand Identity</div>
+      </div>
+      <div class="card-body">
+        <p class="card-cat" style="color:#D4A96A">Brand Identity · 2024</p>
+        <h3 class="card-title">Nova Spirits</h3>
+        <p class="card-desc">Full visual rebrand for a premium gin distillery. Logo, packaging, and campaign photography.</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="card-img" style="background:linear-gradient(135deg,#2A0F1C,#A26769)">
+        <div class="card-img-inner" style="font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:#ECE2D0">Web & UX</div>
+      </div>
+      <div class="card-body">
+        <p class="card-cat" style="color:#A26769">Web & UX · 2023</p>
+        <h3 class="card-title">Forma Studio</h3>
+        <p class="card-desc">E-commerce experience for a sustainable furniture brand. Conversion up 42% post-launch.</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="card-img" style="background:linear-gradient(135deg,#1A0A14,#6D2E46)">
+        <div class="card-img-inner" style="font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:#D4A96A">Event Design</div>
+      </div>
+      <div class="card-body">
+        <p class="card-cat" style="color:#D4A96A">Event Design · 2023</p>
+        <h3 class="card-title">Soleil Festival</h3>
+        <p class="card-desc">Wayfinding, stage design & digital assets for a 3-day music festival with 20,000 attendees.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills">
+  <div class="skills-grid">
+    <div>
+      <p class="section-label">Capabilities</p>
+      <h2 class="section-heading">Skills &<br><em>Services</em></h2>
+      <div class="skill-bars" id="skillBars">
+        <div class="skill-row"><div class="skill-header"><span class="skill-name">Brand Identity</span><span class="skill-pct">95%</span></div><div class="bar-track"><div class="bar-fill" style="width:0" data-w="95%"></div></div></div>
+        <div class="skill-row"><div class="skill-header"><span class="skill-name">Visual Design</span><span class="skill-pct">90%</span></div><div class="bar-track"><div class="bar-fill" style="width:0" data-w="90%"></div></div></div>
+        <div class="skill-row"><div class="skill-header"><span class="skill-name">UX / Digital Design</span><span class="skill-pct">80%</span></div><div class="bar-track"><div class="bar-fill" style="width:0" data-w="80%"></div></div></div>
+        <div class="skill-row"><div class="skill-header"><span class="skill-name">Art Direction</span><span class="skill-pct">88%</span></div><div class="bar-track"><div class="bar-fill" style="width:0" data-w="88%"></div></div></div>
+        <div class="skill-row"><div class="skill-header"><span class="skill-name">Motion & Animation</span><span class="skill-pct">70%</span></div><div class="bar-track"><div class="bar-fill" style="width:0" data-w="70%"></div></div></div>
+      </div>
+    </div>
+    <div class="tools-panel">
+      <p class="tools-heading">Tools & Tech</p>
+      <div>
+        <span class="tool-tag">Figma</span><span class="tool-tag">Adobe CC</span><span class="tool-tag">Framer</span><span class="tool-tag">Procreate</span><span class="tool-tag">Cinema 4D</span><span class="tool-tag">Webflow</span><span class="tool-tag">After Effects</span><span class="tool-tag">Blender</span>
+      </div>
+      <div style="margin-top:1.8rem;border-top:0.5px solid rgba(212,169,106,0.2);padding-top:1.5rem">
+        <p class="tools-heading">Services</p>
+        <div style="font-size:0.85rem;color:#ECE2D0;line-height:2;font-weight:300">
+          Brand Strategy & Identity<br>
+          Visual Direction<br>
+          Campaign Design<br>
+          Digital Experience<br>
+          Packaging & Print
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section>
+  <div class="contact-inner">
+    <span class="section-label">Get in touch</span>
+    <h2 class="section-heading">Let's create something <em>unforgettable</em>.</h2>
+    <p class="contact-sub">Open for select projects starting Q3 2025. I work with brands who want to stand out — not blend in.</p>
+    <div class="contact-pills">
+      <a class="contact-pill" href="#">alex@alexrivera.co</a>
+      <a class="contact-pill" href="#">alexrivera.co</a>
+      <a class="contact-pill" href="#">+1 (555) 012-3456</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Alex Rivera</div>
+  <div class="footer-copy">© 2025 Alex Rivera. All rights reserved.</div>
+</footer>
+
+<script>
+  setTimeout(()=>{
+    document.querySelectorAll('.bar-fill').forEach(bar=>{
+      bar.style.width = bar.dataset.w;
+    });
+  }, 400);
+</script>
